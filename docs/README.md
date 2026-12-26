@@ -1,6 +1,6 @@
 # Clip Snapper
 
-`ClipSnapper.exe` (wersja 0.3.2-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy, eksport klipów,
+`ClipSnapper.exe` (wersja 0.3.4-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy, eksport klipów,
 a od 0.3.0 także narzędzia do dłuższych prac: transkrypt pliku, multicam po dźwięku, rytm muzyki, opis ujęć.
 
 ## Zasady
@@ -101,7 +101,7 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Klip można przenieść na inną ścieżkę: przeciągnij go w górę albo w dół (obraz między ścieżkami V, dźwięk
   między A) albo zaznacz i naciśnij `Alt`+`↑` / `Alt`+`↓` (w górę i w dół tak, jak widać na ekranie:
   `Alt`+`↑` na V1 daje V2). Połączony dźwięk zostaje na swojej ścieżce.
-- Znaczniki: `Z` albo przycisk z zakładką dodaje lub usuwa znacznik w miejscu kursora; `,` i `.` skaczą
+- Znaczniki: `Z` albo przycisk z zakładką dodaje lub usuwa znacznik w miejscu kursora (gdy otwarte jest „Źródło”, `Z` zaznacza moment filmu – „Momenty pod muzykę”); `,` i `.` skaczą
   do poprzedniego i następnego. Kursor i klipy przyciągają się do znaczników. Znaczniki zapisują się
   z projektem.
 - Właściwości klipu z dźwiękiem (albo menu klipu): „Wyrównaj głośność” mierzy zaznaczone klipy i ustawia im
@@ -255,12 +255,25 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   podglądu, nie eksportu. Kopia pełna powstaje tylko przy wybranej jakości „Pełna”: po zmianie jakości na inną
   albo po usunięciu pliku z projektu jej przygotowanie jest zatrzymywane. Powstaje w tle, jedna naraz, z niskim
   priorytetem i nie wstrzymuje kopii podglądu innych plików.
-- „Pełna” na komputerze bez kodowania na karcie graficznej (karta inna niż NVIDIA albo sterownik za stary dla
+- „Pełna” na komputerze bez kodowania na karcie graficznej (karta, której program nie umie użyć, albo sterownik za stary dla
   kodowania): kopia pełna nie powstaje, bo na samym procesorze trwałaby dziesiątki minut. Plik, którego okno nie
   odtwarza samo, gra wtedy z kopii podglądu, a gdy film stoi, po chwili (zwykle 0,3–1,5 s) widać klatkę odczytaną
   wprost z filmu w pełnej rozdzielczości, z kolorami klipu; odtwarzanie w 1/2, pauza w pełnej
   jakości. Obok listy jakości stoi wtedy „Odtwarzanie 1/2, w pauzie pełna”. Gotowa kopia pełna z wcześniejszej
   sesji jest używana.
+- **„Pełna” prosto z filmu (od 0.3.3-beta).** Program mierzy raz dla każdego rodzaju filmu, ile razy szybciej, niż
+  film gra, ten komputer go dekoduje (kartą graficzną albo procesorem – wpis `decoding` w logu). Gdy zapas wynosi co
+  najmniej 1,5 raza i kopia podglądu jest gotowa, plik, którego okno nie odtwarza samo, w „Pełnej” gra **prosto
+  z filmu w pełnym rozmiarze** (do 1080 linii), także w pauzie; dopisek „Odtwarzanie 1/2, w pauzie pełna” wtedy
+  znika. Kursor w ruchu pokazuje obraz z kopii, a po zatrzymaniu wraca obraz z filmu. Zanim kopia powstanie, jest jak
+  dotąd (kawałki kopii albo obraz z filmu w 720 liniach).
+  Gdy film odtwarzany w ten sposób nie nadąża (ponad 1/5 klatek po czasie albo odtwarzanie dwa razy w 20 s ucieka
+  obrazowi), ten plik do końca sesji gra z kopii, program mówi „Ten komputer nie nadąża z pełną jakością filmu…”,
+  a dopisek przy liście wraca. Przy zapasie mniejszym niż 1,5 raza jest jak dotąd; dymek dopisku podaje powód.
+- **Obraz w pauzie – kartą albo procesorem (od 0.3.3-beta).** Pojedyncza klatka czytana z filmu szła dotąd zawsze
+  przez procesor. Teraz dla każdego rodzaju filmu pierwsze klatki idą na zmianę obiema drogami (po 3), potem program
+  używa szybszej (mediana), a co 40. klatka sprawdza drugą drogę ponownie. Wynik jest w logu:
+  `single pictures of …: processor N ms, graphics card M ms`.
 - **MKV bez kopii (od 0.3.0-beta).** Plik MKV z obrazem H.264, HEVC albo AV1 gra od razu z oryginału, tak jak MP4:
   program raz czyta plik, żeby znaleźć jego klatki (spis trafia do cache, plik `…_vidx.gob`; kolejne otwarcie jest
   natychmiastowe), a okno dekoduje je na karcie graficznej. Kopia podglądu nie powstaje i nie zajmuje dysku.
@@ -274,9 +287,17 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   przejściu w inne miejsce filmu jego kawałek powstaje jako następny. Gdy powstają kopie kilku plików, pierwszeństwo
   ma plik widoczny w podglądzie, potem pierwszy kawałek każdego nowego pliku, a na końcu reszta: kopia innego pliku
   ustępuje po kawałku, który właśnie robi, i wraca do pracy później. Każdy gotowy kawałek można od razu oglądać
-  i odtwarzać, w każdej jakości podglądu. Gdy wszystkie kawałki są gotowe, program składa je w jeden plik kopii
-  (bez ponownego kodowania) i dodaje dźwięk; kawałki są wtedy usuwane. Dźwięk kopii program koduje w tle, gdy tylko
-  jest gotowy dźwięk podglądu – równolegle z kawałkami – więc samo składanie to kopiowanie (od 0.2.1-beta). Krótsze pliki dostają kopię w jednym kawałku.
+  i odtwarzać, w każdej jakości podglądu. Kopia zostaje w kawałkach (od 0.3.3-beta; wcześniej program składał je na końcu
+  w jeden plik i kodował do niego osobny dźwięk). Sekwencja i „Źródło” grają z kawałków, dźwięk zawsze z dźwięku podglądu.
+  Spis klatek wszystkich kawałków leży obok nich w pliku `…_e5t.gob`, więc po ponownym otwarciu kopia jest gotowa od razu.
+  Wszystkie kawałki jednej kopii robi ten sam koder: gdy karta graficzna w trakcie odmówi, procesor robi całą kopię od
+  początku. Kopie złożone przez starsze wersje są nadal używane. Krótsze pliki dostają kopię w jednym kawałku.
+- **Kopia tylko dla użytych fragmentów (od 0.3.3-beta).** „Opcje” → „Cache” → „Kopie podglądu”: „Całe filmy” (domyślnie)
+  albo „Tylko użyte fragmenty”. W drugim przypadku kopię dostają części filmu, które stoją na osi czasu (z zapasem 5 s
+  z obu stron), okolica kursora w sekwencji i w „Źródle” (do 30 s do przodu) i sam początek filmu; reszta gra prosto
+  z pliku i dostaje kawałki dopiero wtedy, gdy tam wejdziesz. Kopia pełna ani kopia dla „1/4” wtedy nie powstają: „Pełna” gra prosto
+  z filmu, gdy komputer nadąża, a gdy nie – z kawałków, z pełnym obrazem w pauzie. Zmiana działa od razu, także dla
+  plików już otwartych; gotowe części zostają. Powrót do „Całe filmy” dorabia resztę.
 - Do dekodowania przy kopiach podglądu i przy obrazie prosto z filmu program używa karty graficznej, gdy ta jest
   wyraźnie szybsza od procesora; sprawdza to sam, raz dla każdego rodzaju pliku, i zapisuje wynik w logu. Pojedyncza
   klatka (pauza, przesuwany kursor) jest zawsze dekodowana procesorem – uruchomienie dekodera karty trwa dłużej.
@@ -294,6 +315,14 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   obraz następnego klipu jest czytany przed cięciem. Kopie podglądu i pełne powstają z niższym priorytetem niż ten
   obraz, więc nie spowalniają odtwarzania. Zatrzymany obraz nad podglądem z „Przygotowuję płynny podgląd… N%” zostaje
   tylko na wypadek, gdy dekodowanie prosto z filmu trzy razy się nie uda (wtedy przez pół minuty).
+- **Wykres dźwięku na bieżąco (od 0.3.3-beta).** Wykres na osi czasu rośnie w trakcie czytania dźwięku pliku
+  (odświeżany mniej więcej co sekundę); dotąd pojawiał się dopiero po przeczytaniu całego dźwięku i drugim przejściu
+  po nim. Gotowy wykres jest liczony z tych samych próbek, bez drugiego przejścia.
+- **Miniatury długich filmów (od 0.3.3-beta).** Film dłuższy niż 4 minuty albo większy niż 240 MB dostaje miniatury
+  z pojedynczych klatek czytanych „skokami”; dotąd tak było tylko powyżej 1,5 GB, a mniejsze pliki były czytane
+  w całości. Krótkie, małe pliki są nadal czytane w całości (to mniej pracy niż 120 uruchomień ffmpeg).
+- **Priorytety (od 0.3.3-beta).** Miniatury skokami mają ten sam obniżony priorytet co
+  kopia; dotąd miały najniższy. Napis „Podgląd N%” przy pliku znika, gdy kopia ma wszystkie potrzebne kawałki.
 - Kolejność przygotowania pliku: odczyt (od razu, także gdy inny plik jest w trakcie), miniatury i dźwięk podglądu,
   z niego wykres dźwięku; kopie podglądu i kopie pełne powstają po kolei, nie obok siebie.
 - **Silnik podglądu (v6).** Podgląd sekwencji nie odtwarza już plików w kilku odtwarzaczach okna naraz.
@@ -366,6 +395,15 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   w swojej chwili, między klatkami prędkość zmienia się płynnie, a długość klipu przelicza się sama. Dźwięk zmienia
   wtedy wysokość razem z prędkością (jak przewijana taśma), w podglądzie i w eksporcie. Pole „Prędkość %”
   w zakładce „Klip” pokazuje średnią i jest nieaktywne; „Resetuj” usuwa klatki prędkości.
+- **„Płynne zwolnienie” (od 0.3.3-beta).** Pole pokazuje się przy klipie zwolnionym poniżej 100% (także tylko w części, przez
+  klatki prędkości). Eksport dorysowuje klatki między klatkami filmu, więc ruch się nie rwie. Film, który i po
+  zwolnieniu ma dość klatek (np. 60 kl./s przy 50% i eksporcie 30 kl./s), wychodzi bez dorysowywania. W podglądzie klatki dalej się powtarzają –
+  płynny ruch widać dopiero w pliku; podpis pod polem to mówi.
+  Klatki rysuje karta NVIDIA z modułem Optical Flow (RTX 30 i nowsze), gdy używany FFmpeg ma filtr `fruc_vulkan` (wersja
+  9.1 albo nowsza, zbudowana z Vulkanem; FFmpeg pobierany przez program, „essentials”, prawdopodobnie go nie ma). W innym
+  przypadku albo gdy karta odmówi, rysuje je procesor (`minterpolate`) – wielokrotnie wolniej. Log przy starcie:
+  `smooth slow motion: …`. Gdy w środku klipu jest cięcie, na karcie klatki między dwoma ujęciami mogą się ze sobą
+  zlać; na procesorze filtr rozpoznaje zmianę ujęcia.
 - Ograniczenie: eksport dźwięku klipu ze zmienną prędkością korzysta z dźwięku podglądu w cache; gdy go tam nie ma,
   dźwięk tego klipu dostaje średnią prędkość.
 
@@ -530,11 +568,14 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   poprzednie eksporty z automatycznym bitrate, i poprawia tę liczbę po każdym takim eksporcie (przed pierwszym
   eksportem: 0,1 bita na piksel dla MP4). Rzeczywisty plik może się różnić o kilkadziesiąt procent, zwłaszcza
   gdy film jest inny niż poprzednie. Dźwięk do 320 kb/s.
-- **Kodowanie** (MP4): „Karta graficzna, gdy jest dostępna” (domyślnie; NVIDIA NVENC, kilka razy szybciej) albo
+- **Kodowanie** (MP4): „Karta graficzna, gdy jest dostępna” (domyślnie; NVIDIA NVENC, od 0.3.3-beta także AMD AMF i Intel Quick Sync; kilka razy szybciej) albo
   „Procesor”. Z limitem rozmiaru pierwsza próba też idzie na kartę; gdy plik nie zmieści się w limicie, eksport
   powtarza się na procesorze („Opcje” → „Eksport” → „Mały limit rozmiaru: koduj dokładniej, ale wolniej” pozwala
   małe limity od razu kodować na procesorze). Gdy karta odmówi, ten sam plik koduje procesor (wpis w logach). Kopie podglądu („1/2”, „1/4”) też
-  powstają na karcie, jeśli się da.
+  powstają na karcie, jeśli się da. Program przy starcie próbuje po kolei: NVIDIA, AMD, Intel i używa pierwszego kodera,
+  który przejdzie próbę (dla AMD i Intela: zapis 2 s filmu i odczyt – liczba klatek i miejsca klatek kluczowych).
+  **Kodowanie na AMD i Intelu nie było sprawdzone na takiej karcie**; przebieg prób jest w logu (`encoding h264 on the
+  graphics card …`), a gdy koder zawiedzie w trakcie, ten sam plik koduje procesor.
 - **Limit rozmiaru**: domyślnie wyłączony (bez limitu). Po włączeniu przełącznika wpisujesz rozmiar w MB
   i żaden plik go nie przekroczy. Pliki, które
   i tak są mniejsze, zostają bez zmian; pozostałym program obniża bitrate (w razie potrzeby kodując
@@ -555,7 +596,7 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   - kodek, którego ten komputer nie zakoduje, jest na liście wyszarzony; gdy projekt z innego komputera ma taki
     kodek, eksport jest zablokowany z komunikatem.
   „Kodowanie” działa jak dotąd („Karta graficzna, gdy jest dostępna” albo „Procesor”): HEVC i AV1 koduje karta
-  NVIDIA, gdy to umie, inaczej procesor – zawsze w wybranym kodeku. Z limitem rozmiaru HEVC i AV1 są
+  graficzna, gdy to umie, inaczej procesor – zawsze w wybranym kodeku. Z limitem rozmiaru HEVC i AV1 są
   dopasowywane kolejnymi podejściami z niższym bitrate na tym samym koderze.
 - **„Jakość obrazu” i „Szybkość” (od 0.3.0-beta).** „Jakość obrazu” (przy bitrate „Automatyczny”):
   „Najwyższa”, „Wysoka”, „Standardowa” (jak dotąd), „Niższa”. „Szybkość”: „Niższa” (wolniej, mniejszy
@@ -687,6 +728,15 @@ Kroki u góry okna mają numery 1/4…4/4, a przy pierwszym uruchomieniu pod nim
   ją usuwa; dwuklik na linii bez klatek wraca do 0 dB. Wykres dźwięku na klipie rośnie i maleje razem z klatkami.
 - Z klawiatury to samo robi pole „Głośność” i romb obok niego (zakładka „Klip”) oraz panel klatek kluczowych (`K`).
 
+**Wygląd wykresu dźwięku i zachowanie kursora** (od 0.3.3-beta; „Opcje” → „Wygląd” → „Oś czasu”)
+
+- „Wykres dźwięku”: „Kreski” (2 px co 4 px) albo „Klasyczny” (wypełniony kształt z linią ciszy pośrodku).
+- „Kształt wykresu”: „Lustrzany” (rośnie w górę i w dół od środka klipu) albo „Od dołu” (stoi na dole klipu).
+- „Oś czasu idzie za kursorem”: wyłączone – oś czasu zostaje w miejscu podczas odtwarzania.
+- „Po zatrzymaniu kursor wraca na miejsce startu”: zatrzymanie (także koniec sekwencji) stawia kursor tam, skąd
+  ruszyło odtwarzanie.
+- Wszystkie cztery ustawienia zapisują się w projekcie, jak paleta kolorów klipów.
+
 **Co pokazuje oś czasu** (od 0.3.2-beta; przycisk z okiem na pasku osi czasu)
 
 - Sześć przełączników: „Miniatury wideo”, „Wykres dźwięku”, „Linia głośności”, „Nazwy klipów”, „Uderzenia rytmu”,
@@ -712,6 +762,49 @@ Kroki u góry okna mają numery 1/4…4/4, a przy pierwszym uruchomieniu pod nim
 - Każdy plik jest brany po kolei od miejsca, w którym skończyło się jego poprzednie ujęcie; gdy pliku nie starcza,
   zaczyna od początku. Plik krótszy niż jego miejsce zostawia przerwę – komunikat podaje, ile ich jest.
 - Istniejące sekwencje zostają bez zmian. Pierwsze ujęcie krótsze niż połowa pozostałych jest łączone z następnym.
+
+**Momenty pod muzykę** (od 0.3.3-beta; menu klipu audio i menu „Edycja” → „Ułóż momenty pod muzykę…”)
+
+1. Otwórz film w „Źródle” i w ciekawych miejscach naciśnij `Z` (albo przycisk z gwiazdką) – także w trakcie odtwarzania.
+   Moment widać na pasku pod obrazem, a przy pliku na liście stoi ich liczba. Drugie `Z` w tym samym miejscu usuwa moment,
+   `,` i `.` przechodzą między momentami, `Shift`+`Z` usuwa wszystkie z tego pliku; wszystko da się cofnąć.
+   Gdy zaznaczony jest zakres (`I` / `O`) i kursor stoi w nim, momentem jest cały ten zakres.
+2. Połóż muzykę na osi czasu, kliknij jej klip prawym przyciskiem i wybierz „Ułóż momenty pod muzykę…”. Rytm program znajdzie sam.
+   Bez zaznaczonego klipu bierze najdłuższy klip z pliku bez obrazu.
+
+W oknie wybierasz filmy, które biorą udział, i:
+
+| Ustawienie | Możliwości |
+|---|---|
+| Budowa utworu (od 0.3.4-beta) | uwzględnij (domyślnie) albo pomiń; pasek pod spodem pokazuje znalezione części utworu |
+| Zmiana ujęcia | według muzyki (spokojne części: ujęcia ok. 2–4 s, narastające: coraz krótsze, mocne: ok. 0,5–1,5 s, najgęściej na wejściu), losowo zróżnicowana, co uderzenie, co 2 uderzenia, co takt, co 2 takty |
+| Kolejność momentów | mocne na mocne części (najwięcej ruchu w obrazie tam, gdzie muzyka jest najmocniejsza, najmocniejsze na wejście mocnej części), losowa, po kolei z każdego filmu |
+| Na uderzenie trafia (od 0.3.4-beta) | najmocniejszy ruch obok (domyślnie) albo zaznaczona chwila |
+| Gdy momentów jest za mało | użyj ich ponownie (innym kawałkiem, z dala od pierwszego użycia), wydłuż ujęcia, skończ wcześniej |
+| Dźwięk ujęć | pełna głośność (domyślnie), cicho pod muzyką (−16 dB), bez dźwięku |
+
+- Pod ustawieniami widać, ile wyjdzie ujęć i jak długich. Cięcia stoją na uderzeniach, dłuższe ujęcia zaczynają się od taktu,
+  a najmocniejszy ruch (albo zaznaczona chwila) wypada na uderzeniu, gdy pozwala na to film.
+- Program unika dwóch ujęć z tego samego filmu obok siebie, dwóch podobnych obrazów obok siebie i sąsiednich chwil jednego
+  filmu blisko siebie. Ujęcie nie przechodzi przez cięcie w filmie – chyba że miejsce jest dłuższe niż fragment między cięciami.
+- „Najwięcej ruchu” to pomiar zmian obrazu, nie rozumienie treści: szybki przejazd kamery liczy się tak samo jak akcja.
+- **Części utworu.** Pasek dzieli muzykę na części: „Spokojna”, „Narasta”, „Mocna”. Kliknij część, żeby zmienić jej rodzaj, „Podziel”
+  robi z niej dwie, a granicę przeciągasz albo przesuwasz strzałkami; staje na początku taktu. Zmienione części zostają w projekcie.
+  Program rozpoznaje je po głośności i liczbie uderzeń, nie po treści utworu.
+- **Najmocniejszy ruch obok.** Program szuka nagłego ruchu do 2 s od zaznaczonej chwili (przy zakresie: w całym zakresie), w tym samym ujęciu filmu.
+  Gdy takiego nie ma, na uderzenie trafia zaznaczona chwila.
+- **Poprawianie układu** („Właściwości” → „Klip” → „Układ pod muzykę”, przy zaznaczonym ujęciu albo klipie muzyki; to samo w menu klipu):
+  - „Przypnij” (`P`) – przypięte ujęcie zostaje na miejscu, a „Ułóż inaczej” zmienia pozostałe. Można przypiąć kilka naraz;
+  - „Inny moment” (`Shift`+`P`) – losuje inny moment w to samo miejsce, najpierw spośród nieużytych;
+  - „Wybierz moment…” – miniatury wszystkich momentów; wybrany zajmuje miejsce ujęcia i zostaje przypięty;
+  - „Ułóż inaczej” – nowy układ z tymi samymi ustawieniami; „Ustawienia…” otwiera okno;
+  - strzałki obok „2 z 5” – poprzedni i następny układ. Każdy zostaje w projekcie razem ze zmianami zrobionymi ręcznie; najwyżej 30 ostatnich dla jednego klipu muzyki.
+- Ujęcia to zwykłe klipy: można je ciąć i przesuwać. Wszystko cofa `Ctrl`+`Z`.
+- Układ trafia na najniższą ścieżkę wideo wolną wzdłuż całej muzyki, a gdy takiej nie ma – na nową. Twoje klipy zostają.
+- Obraz wokół momentu (6 s przed i 8 s po) program ogląda raz, w tle, zaraz po zaznaczeniu; wynik jest w cache (`…_mom2_….json`).
+- Dźwięk ujęć leży na osobnej ścieżce audio i jest połączony z obrazem. Gdy pod muzyką nie ma wolnej ścieżki audio albo film nie ma dźwięku,
+  mówi o tym komunikat po ułożeniu. Zablokowane ścieżki są omijane; układu leżącego na zablokowanej ścieżce program nie zastąpi.
+- Muzyka musi mieć równy rytm; klip muzyki ze zmienną prędkością nie jest obsługiwany.
 
 **Sprawdź film** (od 0.3.2-beta; przycisk na stronie „Eksport” i menu „Edycja”)
 
@@ -753,10 +846,21 @@ Kroki u góry okna mają numery 1/4…4/4, a przy pierwszym uruchomieniu pod nim
   programu). Gdy folderu programu nie da się zapisać albo ścieżka jest bardzo długa, dane okna zostają w `AppData`.
   „Zmień folder” przenosi cały cache do wskazanego folderu (program zakłada w nim własny folder `ClipSnapper-cache`
   i przed przeniesieniem na inny dysk sprawdza, czy jest tam dość miejsca); „Folder domyślny” przenosi go z powrotem.
-- „Opcje” → „Cache”: zajęte miejsce (kopie wideo i dane okien osobno), „Rozmiar kopii podglądu” (standardowa 540p – do około 0,45 GB na godzinę nagrania, mała 360p –
+- „Opcje” → „Cache”: zajęte miejsce (kopie wideo i dane okien osobno), „Kopie podglądu” (całe filmy albo tylko użyte fragmenty – opis w części „Podgląd”), „Rozmiar kopii podglądu” (standardowa 540p – do około 0,45 GB na godzinę nagrania, mała 360p –
   do około 0,25 GB), „Limit rozmiaru” (domyślnie 20 GB; szczegóły niżej), „Pokaż folder” i „Wyczyść”.
   Czyszczenie zostawia kopie plików otwartych teraz w projekcie (okno podaje, ile zajmują); dane okien
   znikają przy następnym uruchomieniu programów. Pliki nieużywane od 14 dni znikają same.
+- „Opcje” → „Ogólne” → „Reset programu” (od 0.3.3-beta) – gdy coś się zepsuło, bez pobierania programu od nowa. Program pyta, zamyka się
+  i sam uruchamia ponownie, od wprowadzenia:
+  - „Przywróć domyślne” – czyści same ustawienia: wygląd, język (wraca język systemu), skróty, własne presety eksportu, style napisów,
+    ulubione czcionki, listę ostatnich projektów, miejsce okna i folder cache.
+  - „Zresetuj program” – program jak świeżo pobrany: znikają też cache, wszystkie logi, FFmpeg (`bin\`), pliki rozpoznawania mowy (`speech\`)
+    i poprzednie wersje (`update\`). Każdą z tych części można odznaczyć. Po uruchomieniu program proponuje pobranie FFmpeg.
+  - Zostają: projekty, filmy, wyeksportowane pliki i pliki, których program nie zrobił.
+  - Reset działa także wtedy, gdy coś trwa albo się zawiesiło: eksport, rozpoznawanie mowy, pobieranie i przenoszenie cache są przerywane
+    (okno o tym uprzedza). O niezapisany projekt program pyta jak przy zamykaniu, a „Anuluj” zatrzymuje reset.
+  - Pliki zajęte w chwili zamykania usuwa nowe uruchomienie (czeka na nie do 10 s); o tym, czego nie udało się usunąć, mówi komunikat.
+  - Gdy cache leży w wybranym folderze, wraca obok programu, a kopie w tamtym folderze są usuwane (inne pliki w nim zostają).
 - **Limit cache** (od 0.2.0-beta domyślnie 20 GB; do wyboru 1, 2, 5, 10, 20 GB i „Bez limitu”). Program sprawdza go
   przy starcie i po każdej przygotowanej kopii. Po przekroczeniu sam usuwa najdawniej używane kopie podglądu (w logu:
   `size limit … removed N least recently used files`); gdy usunięta kopia znów będzie potrzebna, program zrobi ją od
@@ -773,6 +877,46 @@ Kroki u góry okna mają numery 1/4…4/4, a przy pierwszym uruchomieniu pod nim
 - Okno: min. 1120 × 700; przy innej skali interfejsu najmniejsze okno zmienia się razem z nią, najwyżej do wielkości ekranu.
 
 ## Zmiany
+
+Clip Snapper 0.3.4-beta (26.12) – montaż momentów pod muzykę:
+- **Budowa utworu**: program znajduje części spokojne, narastające i mocne; można je zmienić, podzielić, przesunąć albo pominąć.
+- **Na uderzenie trafia najmocniejszy ruch** obok zaznaczonej chwili; do wyboru zostaje sama zaznaczona chwila.
+- **„Układ pod muzykę”** we „Właściwościach”: przypinanie ujęć, inny moment, wybór z miniatur, strzałki do poprzednich układów.
+- Skróty `P` i `Shift`+`P` (do zmiany w „Opcjach”). Ikony przy pozycjach menu klipu, które ich nie miały.
+- Analiza rytmu i momentów liczy się raz od nowa (nowe pliki w cache: `…_beats3.json`, `…_mom2_….json`).
+- Testy: `t_880.py`, Go `TestMomHits`, rozszerzony `TestBeatEnergy`.
+- Niesprawdzone na Windows, na prawdziwych filmach i na prawdziwej muzyce: wszystko powyżej.
+
+Clip Snapper 0.3.3-beta (25.12), po logach ze słabszego komputera (i5-6400, GTX 960, odcinek HEVC 65 min):
+- **„Pełna” prosto z filmu w pełnym rozmiarze**, gdy komputer dekoduje film co najmniej 1,5 raza szybciej, niż film
+  gra (w logu z 24.12: 2,8 raza kartą). Film, który mimo to nie nadąża, wraca do kopii i program to mówi.
+- **Obraz w pauzie** tą drogą, która na danym komputerze jest szybsza (karta albo procesor) – program to mierzy.
+- **Miniatury skokami** dla filmów dłuższych niż 4 minuty albo większych niż 240 MB (było: tylko powyżej 1,5 GB;
+  odcinek 1,3 GB czekał na miniatury 94,6 s).
+- **Wykres dźwięku rośnie w trakcie czytania pliku** (było: po 49 s cały naraz).
+- **Kopia podglądu nie jest składana w jeden plik** (w logu z 24.12: 94,4 s składania i 263 s kodowania dźwięku, którego
+  nikt nie słuchał). „Źródło” gra z kawałków tak jak sekwencja; w „Pełnej” pokazuje w pauzie obraz filmu w pełnym rozmiarze,
+  a gdy komputer nadąża, także przy odtwarzaniu. „Podgląd N%” znika, gdy kopia ma wszystkie potrzebne kawałki.
+- **„Kopie podglądu: Tylko użyte fragmenty”** („Opcje” → „Cache”), domyślnie wyłączone.
+- **„Płynne zwolnienie”** klipu: dorysowane klatki w eksporcie, na karcie NVIDIA (`fruc_vulkan`) albo na procesorze.
+- **Kodowanie na kartach AMD i Intel** (eksport i kopie podglądu). Niesprawdzone na takiej karcie.
+- Gdy na komputerze nie działa żaden koder karty, log mówi też, czy odpowiada koder sterownika przez Windows
+  (`h264_mf … a look only`) – to sprawdzenie dla starszych kart NVIDIA, program z niego jeszcze nie korzysta.
+- **„Obcięte %”** (zakładka „Klip”): cztery pola wróciły na swoje miejsca; od 0.3.2 romb klatki kluczowej je ściskał.
+- **Ciekawe momenty i „Ułóż momenty pod muzykę…”**: `Z` w „Źródle” zaznacza moment, program układa z momentów kilku filmów ujęcia
+  na uderzeniach muzyki; wszystkie warianty tempa, kolejności, braku ujęć i dźwięku są w oknie (opis wyżej).
+- **„Reset programu”** („Opcje” → „Ogólne”): „Przywróć domyślne” czyści ustawienia, „Zresetuj program” wszystko, co program trzyma: także cache, logi, FFmpeg, pliki rozpoznawania mowy i poprzednie wersje.
+- Listy wyboru w małych oknach („Montaż do rytmu”, „Ścisz muzykę pod mową”…) mają strzałkę jak wszędzie indziej.
+- Poprawione same testy: `t_840.py` (odpytywał o koniec przenoszenia cache za wcześnie) i `t_c2prem.py` (dwa wątki pisały do jednego pliku tymczasowego).
+- Testy: `t_870.py`, Go `TestResetSettings`, `TestResetMay`; `t_860.py`, Go `TestMomScan`, `TestBeatEnergy`; `t_830.py`, `t_840.py`, `t_850.py`, Go `TestOnePick`, `TestPeaksTail`, `TestStripByJumps`, `TestDecX`,
+  `TestSegNeedSet`, `TestAMDIntelArgs`, `TestSmoothFilter`.
+- **„Opcje” → „Wygląd” → „Oś czasu”** (nowa karta, ustawienia zapisują się w projekcie): „Wykres dźwięku” –
+  „Kreski” (domyślnie) albo „Klasyczny” (wypełniony kształt, kolumna na piksel, jak przed 0.3.0); „Kształt wykresu” –
+  „Lustrzany” (domyślnie) albo „Od dołu”; „Oś czasu idzie za kursorem” (domyślnie włączone); „Po zatrzymaniu kursor
+  wraca na miejsce startu” (domyślnie wyłączone).
+- **Pole „Nazwa pliku” w eksporcie i pole nazwy sekwencji**: jedna ramka zaznaczenia wokół całego pola (były dwie).
+- Niesprawdzone na Windows: wszystko powyżej. Czy okno utrzyma pełny rozmiar prosto z filmu na komputerze z logu,
+  ile trwają teraz miniatury i wykres – pokaże następny log z tego komputera.
 
 Clip Snapper 0.3.2-beta (24.12):
 - **Głośność w decybelach**: głowice ścieżek, pole „Głośność” i nazwa klipu na osi czasu.

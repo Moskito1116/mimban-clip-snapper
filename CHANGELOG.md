@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.3.4-beta - 2026-12-26
+
+### Changed
+
+- Put the strongest movement near a marked moment on the beat when laying moments on the music
+
+### Added
+
+- Find the calm, rising and strong parts of the song when laying moments, and let you change them
+- Pin shots laid on the music so that “Arrange again” changes only the others
+- Change one shot to another moment, at random or from thumbnails
+- Keep every arrangement as a version you can return to with the arrows in “Properties”
+
+## 0.3.3-beta - 2026-12-25
+
+### Changed
+
+- Play a film the window cannot decode straight from the file at full size in “Full” when the computer keeps up
+- Measure whether the graphics card or the processor gives the paused picture sooner and use the faster way
+- Draw the waveform on the timeline while the file is still being read
+- Make thumbnails of films longer than 4 minutes from single frames instead of reading the whole file
+- Hide “Preview N%” once the film can be played at every place
+- Leave the preview copy in pieces instead of joining them into one file, so it is ready sooner
+- Show the film at its full size in “Source” when it is paused in “Full” quality
+
+### Added
+
+- Add moments worth showing: mark them with Z in “Source” and the program lays them with sound on the beats of the music
+- Restore the default settings or reset the whole program in “Options”
+- Add “Smooth slow motion”: the export draws frames in between, so a slowed-down clip does not stutter
+- Add preview copies only for the parts of a film in use, in “Options”
+- Add encoding on AMD and Intel graphics cards – a first attempt, not yet checked on such a computer
+- Add a choice of the waveform look in “Options”: bars or classic, mirrored or from the bottom
+- Add timeline settings: following the playhead and putting it back where it started after a stop
+
+### Fixed
+
+- Fix the double focus frame in the “File name” field of the export
+- Fix the “Cut off %” fields, which were squeezed and did not show their numbers
+
 ## 0.3.2-beta - 2026-12-24
 
 ### Changed

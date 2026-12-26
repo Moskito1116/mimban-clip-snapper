@@ -2,40 +2,165 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.3.2-beta",
-      "date": "2026-12-24",
+      "version": "0.3.4-beta",
+      "date": "2026-12-26",
       "notes": [
-        "Zmieniono wskaźnik głośności ścieżki: pokazuje decybele.",
-        "Zmieniono pole głośności klipu: obok procentów widać decybele, także w nazwie klipu na osi czasu.",
-        "Dodano linię głośności na klipach audio: przeciągnięcie zmienia głośność, Ctrl + kliknięcie stawia klatkę kluczową.",
-        "Dodano „Ścisz muzykę pod mową”: muzyka schodzi niżej tam, gdzie na innej ścieżce słychać mowę.",
-        "Dodano „Automatyczny miks”: mowa dostaje równą głośność, a muzyka jest cichsza i schodzi niżej pod mową.",
-        "Dodano „Montaż do rytmu”: z zaznaczonych plików i muzyki powstaje sekwencja z ujęciami zmienianymi na uderzeniach.",
-        "Dodano klatki kluczowe przycięcia i kolorów klipu, w podglądzie i w eksporcie.",
-        "Dodano „Sprawdź film”: lista przerw, czarnych i stojących klatek, brakujących plików, pomyłek w napisach i głośności.",
-        "Dodano sprawdzanie osi czasu przed każdym eksportem (do włączenia w oknie „Sprawdź film”).",
-        "Dodano menu „Co pokazuje oś czasu”: miniatury, wykres dźwięku, linia głośności, nazwy, uderzenia rytmu i znaczniki.",
-        "Dodano „Zwiń wszystkie ścieżki” i „Rozwiń wszystkie ścieżki”.",
-        "Naprawiono eksport z plików AVI, FLV i TS: klip nie zaczyna się już w złym miejscu ani bez obrazu."
+        "Zmieniono układanie momentów pod muzykę: na uderzenie trafia najmocniejszy ruch obok zaznaczonej chwili.",
+        "Dodano części utworu w układaniu momentów: spokojna, narastająca i mocna, z możliwością zmiany.",
+        "Dodano przypinanie ujęć ułożonych pod muzykę: „Ułóż inaczej” zmienia tylko pozostałe.",
+        "Dodano podmianę jednego ujęcia na inny moment, losowo albo z miniatur.",
+        "Dodano wersje układu pod muzykę: strzałki we „Właściwościach” wracają do poprzednich."
       ],
       "notes_en": [
-        "Show the track volume in decibels",
-        "Show decibels beside the clip volume and in the clip name on the timeline",
-        "Add a volume line on audio clips: drag it to change the volume, Ctrl + click to set a keyframe",
-        "Add “Turn the music down under speech”: music goes lower where speech sounds on another track",
-        "Add “Automatic mix”: speech gets an even loudness, music is quieter and goes lower under speech",
-        "Add “Cut to the beat”: selected files and music become a sequence with shots changing on the beats",
-        "Add keyframes for the crop and the colours of a clip, in the preview and in the export",
-        "Add “Check the film”: a list of gaps, black and still frames, missing files, caption slips and loudness",
-        "Add a timeline check before every export (turned on in the “Check the film” window)",
-        "Add the “What the timeline shows” menu: thumbnails, waveform, volume line, names, beats and markers",
-        "Add “Minimise all tracks” and “Expand all tracks”",
-        "Fix exports from AVI, FLV and TS files: a clip no longer starts at the wrong place or without a picture"
+        "Put the strongest movement near a marked moment on the beat when laying moments on the music",
+        "Find the calm, rising and strong parts of the song when laying moments, and let you change them",
+        "Pin shots laid on the music so that “Arrange again” changes only the others",
+        "Change one shot to another moment, at random or from thumbnails",
+        "Keep every arrangement as a version you can return to with the arrows in “Properties”"
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban-clip-snapper/main/ClipSnapper.exe",
-      "sha256": "aacb65eee1d7429f8d071e6c9501287fed686fdfbca5e4d54bb650e87f7271a6",
-      "size": 12018176,
+      "sha256": "385133fc839010f209f0011c3423b00c58deb94b5a816b81a2f5309232cf9db9",
+      "size": 12254720,
       "changes": [
+        {
+          "version": "0.3.4-beta",
+          "date": "2026-12-26",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono układanie momentów pod muzykę: na uderzenie trafia najmocniejszy ruch obok zaznaczonej chwili."
+              ],
+              "en": [
+                "Put the strongest movement near a marked moment on the beat when laying moments on the music"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano części utworu w układaniu momentów: spokojna, narastająca i mocna, z możliwością zmiany.",
+                "Dodano przypinanie ujęć ułożonych pod muzykę: „Ułóż inaczej” zmienia tylko pozostałe.",
+                "Dodano podmianę jednego ujęcia na inny moment, losowo albo z miniatur.",
+                "Dodano wersje układu pod muzykę: strzałki we „Właściwościach” wracają do poprzednich."
+              ],
+              "en": [
+                "Find the calm, rising and strong parts of the song when laying moments, and let you change them",
+                "Pin shots laid on the music so that “Arrange again” changes only the others",
+                "Change one shot to another moment, at random or from thumbnails",
+                "Keep every arrangement as a version you can return to with the arrows in “Properties”"
+              ]
+            }
+          ],
+          "pl": [
+            "Zmieniono układanie momentów pod muzykę: na uderzenie trafia najmocniejszy ruch obok zaznaczonej chwili.",
+            "Dodano części utworu w układaniu momentów: spokojna, narastająca i mocna, z możliwością zmiany.",
+            "Dodano przypinanie ujęć ułożonych pod muzykę: „Ułóż inaczej” zmienia tylko pozostałe.",
+            "Dodano podmianę jednego ujęcia na inny moment, losowo albo z miniatur.",
+            "Dodano wersje układu pod muzykę: strzałki we „Właściwościach” wracają do poprzednich."
+          ],
+          "en": [
+            "Put the strongest movement near a marked moment on the beat when laying moments on the music",
+            "Find the calm, rising and strong parts of the song when laying moments, and let you change them",
+            "Pin shots laid on the music so that “Arrange again” changes only the others",
+            "Change one shot to another moment, at random or from thumbnails",
+            "Keep every arrangement as a version you can return to with the arrows in “Properties”"
+          ]
+        },
+        {
+          "version": "0.3.3-beta",
+          "date": "2026-12-25",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono „Pełną” jakość: film, którego okno nie dekoduje, gra prosto z pliku w pełnym rozmiarze, gdy komputer nadąża.",
+                "Zmieniono obraz w pauzie: program mierzy, czy szybciej poda go karta graficzna, czy procesor, i używa szybszej drogi.",
+                "Zmieniono wykres dźwięku: rośnie na osi czasu w trakcie czytania pliku.",
+                "Zmieniono miniatury filmów dłuższych niż 4 minuty: powstają z pojedynczych klatek, bez czytania całego pliku.",
+                "Zmieniono opis pliku: „Podgląd N%” znika, gdy film da się już odtwarzać w każdym miejscu.",
+                "Zmieniono kopię podglądu: nie jest już na końcu składana w jeden plik, więc jest gotowa wcześniej.",
+                "Zmieniono „Źródło”: w „Pełnej” jakości pauza pokazuje obraz filmu w pełnym rozmiarze."
+              ],
+              "en": [
+                "Play a film the window cannot decode straight from the file at full size in “Full” when the computer keeps up",
+                "Measure whether the graphics card or the processor gives the paused picture sooner and use the faster way",
+                "Draw the waveform on the timeline while the file is still being read",
+                "Make thumbnails of films longer than 4 minutes from single frames instead of reading the whole file",
+                "Hide “Preview N%” once the film can be played at every place",
+                "Leave the preview copy in pieces instead of joining them into one file, so it is ready sooner",
+                "Show the film at its full size in “Source” when it is paused in “Full” quality"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano ciekawe momenty: zaznaczasz je klawiszem Z w „Źródle”, a program układa je z dźwiękiem w rytm muzyki.",
+                "Dodano w „Opcjach” przywracanie ustawień domyślnych i pełny reset programu.",
+                "Dodano „Płynne zwolnienie”: eksport dorysowuje klatki, więc ruch zwolnionego klipu się nie rwie.",
+                "Dodano w „Opcjach” kopie podglądu tylko dla użytych fragmentów filmu.",
+                "Dodano kodowanie na kartach AMD i Intel. To pierwsza próba, jeszcze niesprawdzona na takim komputerze.",
+                "Dodano wybór wyglądu wykresu dźwięku w „Opcjach”: kreski albo klasyczny, lustrzany albo od dołu.",
+                "Dodano ustawienia osi czasu: przewijanie za kursorem i powrót kursora na miejsce startu po zatrzymaniu."
+              ],
+              "en": [
+                "Add moments worth showing: mark them with Z in “Source” and the program lays them with sound on the beats of the music",
+                "Restore the default settings or reset the whole program in “Options”",
+                "Add “Smooth slow motion”: the export draws frames in between, so a slowed-down clip does not stutter",
+                "Add preview copies only for the parts of a film in use, in “Options”",
+                "Add encoding on AMD and Intel graphics cards – a first attempt, not yet checked on such a computer",
+                "Add a choice of the waveform look in “Options”: bars or classic, mirrored or from the bottom",
+                "Add timeline settings: following the playhead and putting it back where it started after a stop"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Naprawiono podwójną ramkę zaznaczenia w polu „Nazwa pliku” eksportu.",
+                "Naprawiono pola „Obcięte %”, które były ściśnięte i nie pokazywały liczb."
+              ],
+              "en": [
+                "Fix the double focus frame in the “File name” field of the export",
+                "Fix the “Cut off %” fields, which were squeezed and did not show their numbers"
+              ]
+            }
+          ],
+          "pl": [
+            "Zmieniono „Pełną” jakość: film, którego okno nie dekoduje, gra prosto z pliku w pełnym rozmiarze, gdy komputer nadąża.",
+            "Zmieniono obraz w pauzie: program mierzy, czy szybciej poda go karta graficzna, czy procesor, i używa szybszej drogi.",
+            "Zmieniono wykres dźwięku: rośnie na osi czasu w trakcie czytania pliku.",
+            "Zmieniono miniatury filmów dłuższych niż 4 minuty: powstają z pojedynczych klatek, bez czytania całego pliku.",
+            "Zmieniono opis pliku: „Podgląd N%” znika, gdy film da się już odtwarzać w każdym miejscu.",
+            "Zmieniono kopię podglądu: nie jest już na końcu składana w jeden plik, więc jest gotowa wcześniej.",
+            "Zmieniono „Źródło”: w „Pełnej” jakości pauza pokazuje obraz filmu w pełnym rozmiarze.",
+            "Dodano ciekawe momenty: zaznaczasz je klawiszem Z w „Źródle”, a program układa je z dźwiękiem w rytm muzyki.",
+            "Dodano w „Opcjach” przywracanie ustawień domyślnych i pełny reset programu.",
+            "Dodano „Płynne zwolnienie”: eksport dorysowuje klatki, więc ruch zwolnionego klipu się nie rwie.",
+            "Dodano w „Opcjach” kopie podglądu tylko dla użytych fragmentów filmu.",
+            "Dodano kodowanie na kartach AMD i Intel. To pierwsza próba, jeszcze niesprawdzona na takim komputerze.",
+            "Dodano wybór wyglądu wykresu dźwięku w „Opcjach”: kreski albo klasyczny, lustrzany albo od dołu.",
+            "Dodano ustawienia osi czasu: przewijanie za kursorem i powrót kursora na miejsce startu po zatrzymaniu.",
+            "Naprawiono podwójną ramkę zaznaczenia w polu „Nazwa pliku” eksportu.",
+            "Naprawiono pola „Obcięte %”, które były ściśnięte i nie pokazywały liczb."
+          ],
+          "en": [
+            "Play a film the window cannot decode straight from the file at full size in “Full” when the computer keeps up",
+            "Measure whether the graphics card or the processor gives the paused picture sooner and use the faster way",
+            "Draw the waveform on the timeline while the file is still being read",
+            "Make thumbnails of films longer than 4 minutes from single frames instead of reading the whole file",
+            "Hide “Preview N%” once the film can be played at every place",
+            "Leave the preview copy in pieces instead of joining them into one file, so it is ready sooner",
+            "Show the film at its full size in “Source” when it is paused in “Full” quality",
+            "Add moments worth showing: mark them with Z in “Source” and the program lays them with sound on the beats of the music",
+            "Restore the default settings or reset the whole program in “Options”",
+            "Add “Smooth slow motion”: the export draws frames in between, so a slowed-down clip does not stutter",
+            "Add preview copies only for the parts of a film in use, in “Options”",
+            "Add encoding on AMD and Intel graphics cards – a first attempt, not yet checked on such a computer",
+            "Add a choice of the waveform look in “Options”: bars or classic, mirrored or from the bottom",
+            "Add timeline settings: following the playhead and putting it back where it started after a stop",
+            "Fix the double focus frame in the “File name” field of the export",
+            "Fix the “Cut off %” fields, which were squeezed and did not show their numbers"
+          ]
+        },
         {
           "version": "0.3.2-beta",
           "date": "2026-12-24",
@@ -1026,40 +1151,165 @@
       ]
     },
     "stable": {
-      "version": "0.3.2-beta",
-      "date": "2026-12-24",
+      "version": "0.3.4-beta",
+      "date": "2026-12-26",
       "notes": [
-        "Zmieniono wskaźnik głośności ścieżki: pokazuje decybele.",
-        "Zmieniono pole głośności klipu: obok procentów widać decybele, także w nazwie klipu na osi czasu.",
-        "Dodano linię głośności na klipach audio: przeciągnięcie zmienia głośność, Ctrl + kliknięcie stawia klatkę kluczową.",
-        "Dodano „Ścisz muzykę pod mową”: muzyka schodzi niżej tam, gdzie na innej ścieżce słychać mowę.",
-        "Dodano „Automatyczny miks”: mowa dostaje równą głośność, a muzyka jest cichsza i schodzi niżej pod mową.",
-        "Dodano „Montaż do rytmu”: z zaznaczonych plików i muzyki powstaje sekwencja z ujęciami zmienianymi na uderzeniach.",
-        "Dodano klatki kluczowe przycięcia i kolorów klipu, w podglądzie i w eksporcie.",
-        "Dodano „Sprawdź film”: lista przerw, czarnych i stojących klatek, brakujących plików, pomyłek w napisach i głośności.",
-        "Dodano sprawdzanie osi czasu przed każdym eksportem (do włączenia w oknie „Sprawdź film”).",
-        "Dodano menu „Co pokazuje oś czasu”: miniatury, wykres dźwięku, linia głośności, nazwy, uderzenia rytmu i znaczniki.",
-        "Dodano „Zwiń wszystkie ścieżki” i „Rozwiń wszystkie ścieżki”.",
-        "Naprawiono eksport z plików AVI, FLV i TS: klip nie zaczyna się już w złym miejscu ani bez obrazu."
+        "Zmieniono układanie momentów pod muzykę: na uderzenie trafia najmocniejszy ruch obok zaznaczonej chwili.",
+        "Dodano części utworu w układaniu momentów: spokojna, narastająca i mocna, z możliwością zmiany.",
+        "Dodano przypinanie ujęć ułożonych pod muzykę: „Ułóż inaczej” zmienia tylko pozostałe.",
+        "Dodano podmianę jednego ujęcia na inny moment, losowo albo z miniatur.",
+        "Dodano wersje układu pod muzykę: strzałki we „Właściwościach” wracają do poprzednich."
       ],
       "notes_en": [
-        "Show the track volume in decibels",
-        "Show decibels beside the clip volume and in the clip name on the timeline",
-        "Add a volume line on audio clips: drag it to change the volume, Ctrl + click to set a keyframe",
-        "Add “Turn the music down under speech”: music goes lower where speech sounds on another track",
-        "Add “Automatic mix”: speech gets an even loudness, music is quieter and goes lower under speech",
-        "Add “Cut to the beat”: selected files and music become a sequence with shots changing on the beats",
-        "Add keyframes for the crop and the colours of a clip, in the preview and in the export",
-        "Add “Check the film”: a list of gaps, black and still frames, missing files, caption slips and loudness",
-        "Add a timeline check before every export (turned on in the “Check the film” window)",
-        "Add the “What the timeline shows” menu: thumbnails, waveform, volume line, names, beats and markers",
-        "Add “Minimise all tracks” and “Expand all tracks”",
-        "Fix exports from AVI, FLV and TS files: a clip no longer starts at the wrong place or without a picture"
+        "Put the strongest movement near a marked moment on the beat when laying moments on the music",
+        "Find the calm, rising and strong parts of the song when laying moments, and let you change them",
+        "Pin shots laid on the music so that “Arrange again” changes only the others",
+        "Change one shot to another moment, at random or from thumbnails",
+        "Keep every arrangement as a version you can return to with the arrows in “Properties”"
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban-clip-snapper/main/ClipSnapper.exe",
-      "sha256": "aacb65eee1d7429f8d071e6c9501287fed686fdfbca5e4d54bb650e87f7271a6",
-      "size": 12018176,
+      "sha256": "385133fc839010f209f0011c3423b00c58deb94b5a816b81a2f5309232cf9db9",
+      "size": 12254720,
       "changes": [
+        {
+          "version": "0.3.4-beta",
+          "date": "2026-12-26",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono układanie momentów pod muzykę: na uderzenie trafia najmocniejszy ruch obok zaznaczonej chwili."
+              ],
+              "en": [
+                "Put the strongest movement near a marked moment on the beat when laying moments on the music"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano części utworu w układaniu momentów: spokojna, narastająca i mocna, z możliwością zmiany.",
+                "Dodano przypinanie ujęć ułożonych pod muzykę: „Ułóż inaczej” zmienia tylko pozostałe.",
+                "Dodano podmianę jednego ujęcia na inny moment, losowo albo z miniatur.",
+                "Dodano wersje układu pod muzykę: strzałki we „Właściwościach” wracają do poprzednich."
+              ],
+              "en": [
+                "Find the calm, rising and strong parts of the song when laying moments, and let you change them",
+                "Pin shots laid on the music so that “Arrange again” changes only the others",
+                "Change one shot to another moment, at random or from thumbnails",
+                "Keep every arrangement as a version you can return to with the arrows in “Properties”"
+              ]
+            }
+          ],
+          "pl": [
+            "Zmieniono układanie momentów pod muzykę: na uderzenie trafia najmocniejszy ruch obok zaznaczonej chwili.",
+            "Dodano części utworu w układaniu momentów: spokojna, narastająca i mocna, z możliwością zmiany.",
+            "Dodano przypinanie ujęć ułożonych pod muzykę: „Ułóż inaczej” zmienia tylko pozostałe.",
+            "Dodano podmianę jednego ujęcia na inny moment, losowo albo z miniatur.",
+            "Dodano wersje układu pod muzykę: strzałki we „Właściwościach” wracają do poprzednich."
+          ],
+          "en": [
+            "Put the strongest movement near a marked moment on the beat when laying moments on the music",
+            "Find the calm, rising and strong parts of the song when laying moments, and let you change them",
+            "Pin shots laid on the music so that “Arrange again” changes only the others",
+            "Change one shot to another moment, at random or from thumbnails",
+            "Keep every arrangement as a version you can return to with the arrows in “Properties”"
+          ]
+        },
+        {
+          "version": "0.3.3-beta",
+          "date": "2026-12-25",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono „Pełną” jakość: film, którego okno nie dekoduje, gra prosto z pliku w pełnym rozmiarze, gdy komputer nadąża.",
+                "Zmieniono obraz w pauzie: program mierzy, czy szybciej poda go karta graficzna, czy procesor, i używa szybszej drogi.",
+                "Zmieniono wykres dźwięku: rośnie na osi czasu w trakcie czytania pliku.",
+                "Zmieniono miniatury filmów dłuższych niż 4 minuty: powstają z pojedynczych klatek, bez czytania całego pliku.",
+                "Zmieniono opis pliku: „Podgląd N%” znika, gdy film da się już odtwarzać w każdym miejscu.",
+                "Zmieniono kopię podglądu: nie jest już na końcu składana w jeden plik, więc jest gotowa wcześniej.",
+                "Zmieniono „Źródło”: w „Pełnej” jakości pauza pokazuje obraz filmu w pełnym rozmiarze."
+              ],
+              "en": [
+                "Play a film the window cannot decode straight from the file at full size in “Full” when the computer keeps up",
+                "Measure whether the graphics card or the processor gives the paused picture sooner and use the faster way",
+                "Draw the waveform on the timeline while the file is still being read",
+                "Make thumbnails of films longer than 4 minutes from single frames instead of reading the whole file",
+                "Hide “Preview N%” once the film can be played at every place",
+                "Leave the preview copy in pieces instead of joining them into one file, so it is ready sooner",
+                "Show the film at its full size in “Source” when it is paused in “Full” quality"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano ciekawe momenty: zaznaczasz je klawiszem Z w „Źródle”, a program układa je z dźwiękiem w rytm muzyki.",
+                "Dodano w „Opcjach” przywracanie ustawień domyślnych i pełny reset programu.",
+                "Dodano „Płynne zwolnienie”: eksport dorysowuje klatki, więc ruch zwolnionego klipu się nie rwie.",
+                "Dodano w „Opcjach” kopie podglądu tylko dla użytych fragmentów filmu.",
+                "Dodano kodowanie na kartach AMD i Intel. To pierwsza próba, jeszcze niesprawdzona na takim komputerze.",
+                "Dodano wybór wyglądu wykresu dźwięku w „Opcjach”: kreski albo klasyczny, lustrzany albo od dołu.",
+                "Dodano ustawienia osi czasu: przewijanie za kursorem i powrót kursora na miejsce startu po zatrzymaniu."
+              ],
+              "en": [
+                "Add moments worth showing: mark them with Z in “Source” and the program lays them with sound on the beats of the music",
+                "Restore the default settings or reset the whole program in “Options”",
+                "Add “Smooth slow motion”: the export draws frames in between, so a slowed-down clip does not stutter",
+                "Add preview copies only for the parts of a film in use, in “Options”",
+                "Add encoding on AMD and Intel graphics cards – a first attempt, not yet checked on such a computer",
+                "Add a choice of the waveform look in “Options”: bars or classic, mirrored or from the bottom",
+                "Add timeline settings: following the playhead and putting it back where it started after a stop"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Naprawiono podwójną ramkę zaznaczenia w polu „Nazwa pliku” eksportu.",
+                "Naprawiono pola „Obcięte %”, które były ściśnięte i nie pokazywały liczb."
+              ],
+              "en": [
+                "Fix the double focus frame in the “File name” field of the export",
+                "Fix the “Cut off %” fields, which were squeezed and did not show their numbers"
+              ]
+            }
+          ],
+          "pl": [
+            "Zmieniono „Pełną” jakość: film, którego okno nie dekoduje, gra prosto z pliku w pełnym rozmiarze, gdy komputer nadąża.",
+            "Zmieniono obraz w pauzie: program mierzy, czy szybciej poda go karta graficzna, czy procesor, i używa szybszej drogi.",
+            "Zmieniono wykres dźwięku: rośnie na osi czasu w trakcie czytania pliku.",
+            "Zmieniono miniatury filmów dłuższych niż 4 minuty: powstają z pojedynczych klatek, bez czytania całego pliku.",
+            "Zmieniono opis pliku: „Podgląd N%” znika, gdy film da się już odtwarzać w każdym miejscu.",
+            "Zmieniono kopię podglądu: nie jest już na końcu składana w jeden plik, więc jest gotowa wcześniej.",
+            "Zmieniono „Źródło”: w „Pełnej” jakości pauza pokazuje obraz filmu w pełnym rozmiarze.",
+            "Dodano ciekawe momenty: zaznaczasz je klawiszem Z w „Źródle”, a program układa je z dźwiękiem w rytm muzyki.",
+            "Dodano w „Opcjach” przywracanie ustawień domyślnych i pełny reset programu.",
+            "Dodano „Płynne zwolnienie”: eksport dorysowuje klatki, więc ruch zwolnionego klipu się nie rwie.",
+            "Dodano w „Opcjach” kopie podglądu tylko dla użytych fragmentów filmu.",
+            "Dodano kodowanie na kartach AMD i Intel. To pierwsza próba, jeszcze niesprawdzona na takim komputerze.",
+            "Dodano wybór wyglądu wykresu dźwięku w „Opcjach”: kreski albo klasyczny, lustrzany albo od dołu.",
+            "Dodano ustawienia osi czasu: przewijanie za kursorem i powrót kursora na miejsce startu po zatrzymaniu.",
+            "Naprawiono podwójną ramkę zaznaczenia w polu „Nazwa pliku” eksportu.",
+            "Naprawiono pola „Obcięte %”, które były ściśnięte i nie pokazywały liczb."
+          ],
+          "en": [
+            "Play a film the window cannot decode straight from the file at full size in “Full” when the computer keeps up",
+            "Measure whether the graphics card or the processor gives the paused picture sooner and use the faster way",
+            "Draw the waveform on the timeline while the file is still being read",
+            "Make thumbnails of films longer than 4 minutes from single frames instead of reading the whole file",
+            "Hide “Preview N%” once the film can be played at every place",
+            "Leave the preview copy in pieces instead of joining them into one file, so it is ready sooner",
+            "Show the film at its full size in “Source” when it is paused in “Full” quality",
+            "Add moments worth showing: mark them with Z in “Source” and the program lays them with sound on the beats of the music",
+            "Restore the default settings or reset the whole program in “Options”",
+            "Add “Smooth slow motion”: the export draws frames in between, so a slowed-down clip does not stutter",
+            "Add preview copies only for the parts of a film in use, in “Options”",
+            "Add encoding on AMD and Intel graphics cards – a first attempt, not yet checked on such a computer",
+            "Add a choice of the waveform look in “Options”: bars or classic, mirrored or from the bottom",
+            "Add timeline settings: following the playhead and putting it back where it started after a stop",
+            "Fix the double focus frame in the “File name” field of the export",
+            "Fix the “Cut off %” fields, which were squeezed and did not show their numbers"
+          ]
+        },
         {
           "version": "0.3.2-beta",
           "date": "2026-12-24",
