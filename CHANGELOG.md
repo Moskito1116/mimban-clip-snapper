@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.3.5-beta - 2027-01-01
+
+### Changed
+
+- Show the exact frame of films in “Source”, with no wait when stepping back and forward
+- Show up to 20 projects in “File” → “Open recent”, a list that opens at the side
+- Move the playhead by 10 frames instead of a second with Shift and an arrow
+- Count the tempo of fast music correctly and make the shots laid on it shorter
+- Show five small icon buttons on the “Arrangement” card instead of the big ones
+- Add more moments with Z inside a marked range in “Source”; Z on the star of a moment removes it
+- Make the buttons of the files in the list smaller, the same as those of the sequences
+
+### Added
+
+- Add a scale to the “Source” bar: a time ruler, mouse wheel zoom and a slider of the visible part
+- Clear the list of recent projects
+- Play faster in “Source”: 2×, 4× and 8×, with the F and D keys or a button
+- Preview, remove and mark the best moments of all the films on one board
+- Lay only the best moments on the music
+- Move a moment by its star on the bar or with Alt and an arrow
+- Remove all the moments of the project at once
+- Give a file a name of its own in the project with the pencil or F2; the file on the disk stays as it is
+- Play a moment in the “Choose a moment” window
+- Choose the beats in “Lay the moments on the music”: as found, twice as dense or half as dense
+- Add flipping a clip horizontally and vertically: buttons in “Properties”, the clip menu, Shift+H and Shift+V
+
+### Removed
+
+- Remove the list of recent projects from the files panel
+
+### Fixed
+
+- Fix “Source” showing one earlier frame again and again when stepping frame by frame
+- Keep the frame on the screen when pausing and resuming in “Source”
+- Fix “Source” playback that could stand still for 3 seconds at the start
+- Fix films recorded with an upright phone lying squeezed on their side in the sequence preview
+- Fix the buttons under “Source” lying on each other when a range was set
+- Fix “Show in the “Source” preview” in the menu of a file, which did nothing
+- Fix black frames and missing shots when many short shots came from long films
+- Fix the window waiting for the program while many moments were looked at at once
+
 ## 0.3.4-beta - 2026-12-26
 
 ### Changed

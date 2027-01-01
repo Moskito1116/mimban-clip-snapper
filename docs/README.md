@@ -1,6 +1,6 @@
 # Clip Snapper
 
-`ClipSnapper.exe` (wersja 0.3.4-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy, eksport klipów,
+`ClipSnapper.exe` (wersja 0.3.5-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy, eksport klipów,
 a od 0.3.0 także narzędzia do dłuższych prac: transkrypt pliku, multicam po dźwięku, rytm muzyki, opis ujęć.
 
 ## Zasady
@@ -46,6 +46,14 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
    kilka minut (dwugodzinny film 1080p: około 4 minut na karcie graficznej).
 2. Kliknij plik, żeby zobaczyć go w podglądzie „Źródło”. Zaznacz fragment uchwytami na pasku albo
    klawiszami `I` / `O` – albo zostaw cały.
+   - **Skala paska „Źródła”** (od 0.3.5-beta): kółko myszy nad paskiem powiększa i pomniejsza skalę wokół kursora (od całego filmu do pół
+     sekundy), `Shift`+kółko przewija. Pod paskiem suwak pokazuje widoczny fragment: przeciągnij go, żeby przejść gdzie indziej, a jego brzegi zmieniają
+     skalę. Lupki powiększają wokół bieżącej klatki, ostatni przycisk wraca do całego filmu. Dymek podaje czas pod kursorem.
+   - **Kroki:** `←` `→` klatka, z `Shift` 10 klatek (tak samo w sekwencji; do 0.3.4 sekunda). Widać tylko właściwą klatkę; w filmach
+     dekodowanych przez okno (MP4, MOV, MKV) klatki obok kursora są gotowe z góry. Pauza zostaje na klatce, którą widać. Po kliknięciu daleko
+     na pasku stary obraz stoi, aż przyjdzie klatka z nowego miejsca; przy przeciąganiu obraz idzie na bieżąco.
+   - **Szybciej:** przycisk obok czasu albo `F` (szybciej) i `D` (wolniej): 1×, 2×, 4×, 8×. Dźwięk gra szybciej na swojej wysokości.
+     Gdy dekoder nie nadąża, czas biegnie dalej, a obraz pokazuje rzadsze klatki. Prędkość działa tylko w „Źródle” i wraca do 1× po ponownym uruchomieniu.
 3. Przeciągnij plik (z listy lub z podglądu źródła) na oś czasu albo prosto na podgląd sekwencji.
    „Dodaj” / `Enter` wstawia go na koniec.
 4. Na osi czasu: przesuwaj klipy, skracaj je za krawędzie, tnij (`S` w miejscu kursora albo nożyczki
@@ -112,6 +120,12 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   wyłączeniu „Proporcje”), Obrót (dowolny kąt, wokół środka obrazu) i Kadrowanie. Wartości to same liczby:
   przeciąga się je w lewo lub w prawo (`Shift` – dziesięć razy szybciej, `Ctrl` – dziesięć razy dokładniej),
   klika i wpisuje albo zmienia strzałkami. Przyciski −90° / +90° obracają o ćwierć obrotu.
+  Od 0.3.5-beta dwa przyciski obok odbijają obraz klipu: **„Odbij w poziomie”** (`Shift`+`H`; lewa strona zamienia się z prawą)
+  i **„Odbij w pionie”** (`Shift`+`V`; góra z dołem). Wciśnięty przycisk jest niebieski; drugie kliknięcie wyłącza odbicie. To samo jest
+  w menu klipu. Odbicie działa na wideo, obrazy i ramki tekstowe, na wszystkie zaznaczone klipy naraz, w podglądzie
+  i w eksporcie tak samo. Odbicie jest pierwsze: kadrowanie, obrót i pozycja działają już na odbitym obrazie (lewa krawędź
+  kadrowania to lewa krawędź tego, co widać). „Resetuj” ułożenia zdejmuje też odbicia, a „Wklej właściwości klipu” je przenosi.
+  Miniatury klipu na osi czasu pokazują film nieodbity. „Montaż do Premiere” nie przenosi odbicia – raport różnic to wymienia.
   Od 0.3.1-beta romb przy „Obrocie” i przy „Szerokości” stawia klatkę kluczową, tak jak przy pozycji i skali.
 - „Czas na osi” (zakładka „Klip”): „Miejsce na osi” to czas, w którym klip zaczyna się na osi czasu – w sekundach od
   początku sekwencji, do wpisania; obok ten sam czas jako minuty, sekundy i klatki (do 0.3.0-beta pole nazywało się
@@ -354,6 +368,11 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   gdy jego dekoder dojdzie do bieżącego miejsca – zwykle po ułamku sekundy do kilku sekund. Przez ten czas obraz
   jest mniej ostry, ale się nie zacina. To samo po cięciu, którego następny klip nie zdążył się przygotować.
   Dopóki kopia podglądu nie powstała, start działa jak dotąd (z oryginału).
+  Od 0.3.5-beta przed cięciem przygotowuje się też kopia następnego klipu, nie tylko oryginał. Przy wielu krótkich ujęciach
+  (np. ułożonych pod szybką muzykę, po 0,3–0,6 s) z takich filmów ujęcie zaczyna się wtedy od razu od własnego obrazu z kopii,
+  a ostry obraz oryginału wchodzi, gdy zdąży – w bardzo krótkim ujęciu może nie zdążyć i całe ujęcie gra z kopii (w pauzie
+  zawsze widać oryginał; eksport zawsze jest z oryginału). Gdy obraz po cięciu mimo wszystko się spóźni, na ekranie zostaje
+  ostatnia klatka poprzedniego ujęcia zamiast czarnej.
 - Kopia w pełnej jakości (dla pliku, którego okno nie odtwarza samo) zaczyna powstawać po kopii podglądu,
   nie równocześnie z nią.
 
@@ -513,8 +532,11 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   „Folder w zakładce »Sekwencje«” we
   Właściwościach). Foldery służą tylko do porządku na tej liście – nie dotyczą plików na dysku ani eksportu.
   Nad osią czasu jest też szybka lista wyboru sekwencji.
-- „Projekt”: Nowy / Otwórz / Zapisz / Zapisz jako (`Ctrl+N/O/S`, `Ctrl+Shift+S`), pod spodem do pięciu
-  ostatnio używanych projektów. Eksport samego dźwięku: format MP3 albo WAV na stronie „Eksport”. Plik projektu to
+- Menu „Plik”: Nowy / Otwórz / Zapisz / Zapisz jako (`Ctrl+N/O/S`, `Ctrl+Shift+S`).
+  „Ostatnio otwierane” rozwija obok listę do 20 projektów, od najnowszego (pod kursorem, po kliknięciu albo strzałką w prawo;
+  cyfry `0`–`9` otwierają pierwsze dziesięć). Dymek pokazuje pełną ścieżkę; przy powtórzonej nazwie widać też folder. Pliku, którego
+  nie ma na dysku, lista nie pokazuje. „Wyczyść listę” opróżnia ją od razu, a „Cofnij” w komunikacie przywraca; pliki projektów zostają na dysku.
+  Eksport samego dźwięku: format MP3 albo WAV na stronie „Eksport”. Plik projektu to
   `.csnap` (JSON) – zawiera sekwencje, ustawienia i ścieżki do plików wideo, nie same wideo.
   Zapis jest bezpieczny: nowa treść trafia najpierw na dysk jako `<nazwa>.part`, a dopiero potem zajmuje miejsce
   starego pliku jednym krokiem; plik chwilowo zablokowany (antywirus, OneDrive) program próbuje podmienić ponownie
@@ -664,6 +686,8 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 
 **Opis plików i brakujące pliki** (od 0.3.0-beta)
 
+- **Nazwa pliku w projekcie** (od 0.3.5-beta): ołówek przy pliku, `F2` albo „Zmień nazwę” w menu pliku. Nazwę wpisuje się na liście; widać ją
+  na liście, na klipach i w komunikatach. Plik na dysku zostaje bez zmian. Pusta nazwa przywraca nazwę pliku.
 - Menu pliku roboczego → „Opis pliku…”: scena, ujęcie, „Dobre ujęcie” i notatka (przy kilku zaznaczonych plikach
   – dla wszystkich naraz). Opis stoi pod nazwą pliku, dobre ujęcie ma gwiazdkę. Pole „Szukaj…” nad listą szuka
   także po opisie.
@@ -766,18 +790,29 @@ Kroki u góry okna mają numery 1/4…4/4, a przy pierwszym uruchomieniu pod nim
 **Momenty pod muzykę** (od 0.3.3-beta; menu klipu audio i menu „Edycja” → „Ułóż momenty pod muzykę…”)
 
 1. Otwórz film w „Źródle” i w ciekawych miejscach naciśnij `Z` (albo przycisk z gwiazdką) – także w trakcie odtwarzania.
-   Moment widać na pasku pod obrazem, a przy pliku na liście stoi ich liczba. Drugie `Z` w tym samym miejscu usuwa moment,
+   Moment widać na pasku pod obrazem, a przy pliku na liście stoi ich liczba. Drugie `Z` na gwiazdce momentu usuwa go (kliknięcie gwiazdki stawia na niej kursor),
    `,` i `.` przechodzą między momentami, `Shift`+`Z` usuwa wszystkie z tego pliku; wszystko da się cofnąć.
-   Gdy zaznaczony jest zakres (`I` / `O`) i kursor stoi w nim, momentem jest cały ten zakres.
+   Gdy zaznaczony jest zakres (`I` / `O`) krótszy niż cały film i kursor stoi w nim, pierwsze `Z` robi moment z całego zakresu;
+   kolejne `Z` w tym zakresie dodają zwykłe momenty (do 0.3.4 usuwały moment z zakresem, więc nie dało się dodać drugiego).
+   **Przesuwanie** (od 0.3.5-beta): przeciągnij gwiazdkę na pasku (obraz idzie za nią) albo ustaw na niej kursor i naciśnij `Alt`+`←` / `→`
+   (o klatkę, z `Shift` o 10). Moment z zakresem przesuwa się w całości. Ułożone już ujęcia zostają tak, jak są.
+   **„Edycja” → „Usuń wszystkie momenty”** usuwa momenty ze wszystkich filmów projektu.
 2. Połóż muzykę na osi czasu, kliknij jej klip prawym przyciskiem i wybierz „Ułóż momenty pod muzykę…”. Rytm program znajdzie sam.
    Bez zaznaczonego klipu bierze najdłuższy klip z pliku bez obrazu.
 
-W oknie wybierasz filmy, które biorą udział, i:
+**Tablica momentów** (od 0.3.5-beta; „Edycja” → „Tablica momentów…” albo `Shift`+`B`) pokazuje momenty ze wszystkich filmów projektu.
+Kliknięcie odtwarza moment w kółko: zakres (do 15 s) albo od sekundy przed momentem do 3 s po nim. Serce (`N`) oznacza najlepsze, filtr „Najlepsze” pokazuje tylko je.
+`Delete` usuwa moment, „Usuń z tego filmu”, „Zostaw najlepsze” i „Usuń wszystkie” – całe grupy; `Ctrl`+`Z` albo „Cofnij” przywraca.
+„Otwórz w „Źródle”” przechodzi do miejsca w filmie. Krótkie filmy podglądu powstają przy pierwszym odtworzeniu i zostają w cache (`…_mclip_….mp4`).
+
+W oknie „Ułóż momenty pod muzykę” wybierasz filmy, które biorą udział, i:
 
 | Ustawienie | Możliwości |
 |---|---|
+| Uderzenia (od 0.3.5-beta) | jak wykryto, dwa razy gęściej albo dwa razy rzadziej; wybór zostaje przy tej muzyce w projekcie. Program nie zawsze rozpozna, czy szybka muzyka ma 97, czy 194 uderzenia na minutę |
 | Budowa utworu (od 0.3.4-beta) | uwzględnij (domyślnie) albo pomiń; pasek pod spodem pokazuje znalezione części utworu |
 | Zmiana ujęcia | według muzyki (spokojne części: ujęcia ok. 2–4 s, narastające: coraz krótsze, mocne: ok. 0,5–1,5 s, najgęściej na wejściu), losowo zróżnicowana, co uderzenie, co 2 uderzenia, co takt, co 2 takty |
+| Momenty (od 0.3.5-beta) | wszystkie (domyślnie) albo tylko najlepsze, oznaczone w tablicy momentów |
 | Kolejność momentów | mocne na mocne części (najwięcej ruchu w obrazie tam, gdzie muzyka jest najmocniejsza, najmocniejsze na wejście mocnej części), losowa, po kolei z każdego filmu |
 | Na uderzenie trafia (od 0.3.4-beta) | najmocniejszy ruch obok (domyślnie) albo zaznaczona chwila |
 | Gdy momentów jest za mało | użyj ich ponownie (innym kawałkiem, z dala od pierwszego użycia), wydłuż ujęcia, skończ wcześniej |
@@ -794,10 +829,11 @@ W oknie wybierasz filmy, które biorą udział, i:
 - **Najmocniejszy ruch obok.** Program szuka nagłego ruchu do 2 s od zaznaczonej chwili (przy zakresie: w całym zakresie), w tym samym ujęciu filmu.
   Gdy takiego nie ma, na uderzenie trafia zaznaczona chwila.
 - **Poprawianie układu** („Właściwości” → „Klip” → „Układ pod muzykę”, przy zaznaczonym ujęciu albo klipie muzyki; to samo w menu klipu):
-  - „Przypnij” (`P`) – przypięte ujęcie zostaje na miejscu, a „Ułóż inaczej” zmienia pozostałe. Można przypiąć kilka naraz;
+  od 0.3.5-beta pięć małych przycisków z ikonami, nazwa pokazuje się po najechaniu:
+  - pinezka, „Przypnij ujęcie” (`P`) – przypięte ujęcie zostaje na miejscu, a „Ułóż inaczej” zmienia pozostałe. Można przypiąć kilka naraz;
   - „Inny moment” (`Shift`+`P`) – losuje inny moment w to samo miejsce, najpierw spośród nieużytych;
-  - „Wybierz moment…” – miniatury wszystkich momentów; wybrany zajmuje miejsce ujęcia i zostaje przypięty;
-  - „Ułóż inaczej” – nowy układ z tymi samymi ustawieniami; „Ustawienia…” otwiera okno;
+  - „Wybierz moment” – miniatury wszystkich momentów; kliknięty moment odtwarza się obok w kółko (od 0.3.5-beta), wybrany zajmuje miejsce ujęcia i zostaje przypięty;
+  - „Ułóż inaczej” – nowy układ z tymi samymi ustawieniami; „Zmień sposób układania” (suwaki) otwiera okno układania;
   - strzałki obok „2 z 5” – poprzedni i następny układ. Każdy zostaje w projekcie razem ze zmianami zrobionymi ręcznie; najwyżej 30 ostatnich dla jednego klipu muzyki.
 - Ujęcia to zwykłe klipy: można je ciąć i przesuwać. Wszystko cofa `Ctrl`+`Z`.
 - Układ trafia na najniższą ścieżkę wideo wolną wzdłuż całej muzyki, a gdy takiej nie ma – na nową. Twoje klipy zostają.
@@ -877,6 +913,50 @@ W oknie wybierasz filmy, które biorą udział, i:
 - Okno: min. 1120 × 700; przy innej skali interfejsu najmniejsze okno zmienia się razem z nią, najwyżej do wielkości ekranu.
 
 ## Zmiany
+
+Clip Snapper 0.3.5-beta (27.12 – 01.01.2027):
+- Menu „Plik” → **„Ostatnio otwierane”**: lista rozwijana obok, do 20 projektów (było 5), z „Wyczyść listę” i cofnięciem.
+- W panelu plików nie ma już listy ostatnich projektów.
+- **„Źródło” pokazuje dokładną klatkę** (uwaga z 27.12: przy krokach wracała jedna klatka, po wznowieniu obca). Do 0.3.4 przy każdym ruchu pokazywało
+  klatkę kluczową sprzed kursora (log z 27.12: 1146 razy, 97 przy krokach do 1 s). Teraz filmy, które okno dekoduje, idą tym samym silnikiem co sekwencja,
+  a klatki wokół kursora czekają w pamięci (do ok. 170 MB). Film, którego okno nie dekoduje, przy kroku zostawia obraz, aż przyjdzie właściwa klatka.
+- **Start odtwarzania w „Źródle”** potrafił stać 3 sekundy: dekoder uznawał, że się spóźnia, choć czas jeszcze stał, i przeskakiwał za kursor.
+- To samo przy krokach w sekwencji: obraz zostaje, aż klatka jest gotowa.
+- **Skala paska „Źródła”**: podziałka czasu, kółko myszy, suwak fragmentu, lupki.
+- **MP4 i MOV** idą w „Źródle” tym samym silnikiem co MKV; odtwarzacz okna zostaje dla plików, których okno nie dekoduje klatka po klatce.
+- **Daleki skok** pokazuje od razu właściwą klatkę, bez klatek po drodze (uwaga z 27.12, 19:14).
+- **Prędkość 2×, 4×, 8×** w „Źródle” (`F`, `D`, przycisk). Z klatek, które mijają, widać około 50 na sekundę; przy 4× i 8× dekoder pomija w H.264 klatki,
+  od których nie zależą inne. Obraz prosto z filmu: program oddaje co 2., 4. albo 8. klatkę. Dźwięk: nakładanie dopasowanych kawałków po 40 ms.
+- **`Shift`+strzałka = 10 klatek** zamiast sekundy, w „Źródle”, w sekwencji i na uchwytach zakresu.
+- **Momenty:** przesuwanie, usuwanie wszystkich, tablica, „tylko najlepsze” (`momboard.js`).
+- **Film z telefonu trzymanego pionowo** (obrót zapisany w pliku MP4/MOV) był w podglądzie sekwencji ściśnięty i leżał na boku; eksport był dobry.
+  Teraz okno obraca obraz tak, jak każe plik. Film odbity lustrzanie dostaje kopię podglądu.
+- Czas klatek filmów 23,976 i 29,97 kl./s czytanych prosto z filmu nie odjeżdża przy długim odtwarzaniu.
+- Testy: `t_890.py`, `t_900.py`, `t_910.py`, `t_920.py` (numer klatki czytany z obrazu), Go `TestRecent`. Niesprawdzone na Windows, na karcie graficznej
+  i na prawdziwych filmach.
+- Poprawki po pierwszej próbie (27.12, 23:07):
+  - **Sceny usunięte w całości** (polecenie: „nie będzie nigdy dobrze działać”). `PageUp` i `PageDown` znowu zawsze idą do cięć sekwencji.
+  - **Przyciski pod „Źródłem” nachodziły na siebie**, gdy prawa grupa urosła (ustawiony zakres: „Dodaj zakres (2:00.48)”) – gwiazdka leżała na „Klatka naprzód”.
+    Błąd był też w 0.3.4. Boczne grupy trzymają teraz swoją szerokość; sprawdzone w 5 układach przy szerokościach okna 1120–1920.
+  - **Momenty przy ustawionym zakresie**: zakres na cały film zabierał każde `Z` dla siebie (log: „Dodano moment (0:00.00 – 2:00.48)”, potem na zmianę usuwanie i dodawanie).
+  - **Szybka muzyka**: utwór o 194 uderzeniach na minutę był liczony jako 97 (log z 27.12), a długość ujęć nie zależała od tempa – w mocnych częściach wychodziło
+    1,24 s na ujęcie. Teraz tempo liczy się jako 194 (uderzenie dwa razy gęstsze, które powtarza się równie dobrze, jest właściwym), powyżej 120 uderzeń na minutę
+    ujęcia skracają się razem z tempem (ten utwór: 0,6 s, na wejściach 0,3 s), a w oknie jest wybór „Uderzenia”. Rytm muzyki liczy się raz od nowa (`…_beats4.json`).
+  - **„Pokaż w podglądzie „Źródło””** w menu pliku nic nie robiło (błąd sprzed 0.3.5).
+  - Nazwa pliku w projekcie, mniejsze przyciski plików na liście, odtwarzanie w „Wybierz moment”, małe przyciski karty „Układ pod muzykę”.
+
+- Czwarta partia (01.01.2027):
+  - **Odbicie klipu w poziomie i w pionie** (polecenie z 01.01): przyciski w „Ułożeniu obrazu”, menu klipu, `Shift`+`H`, `Shift`+`V` (do zmiany w „Opcjach”).
+    W eksporcie `hflip` / `vflip` jako pierwsze filtry obrazu klipu; w podglądzie lustro elementu wokół środka widocznej części.
+  - **Czarne klatki i ujęcia bez obrazu przy wielu krótkich ujęciach z długich filmów** (uwaga z 01.01, bez logu; odtworzone na dwóch filmach
+    z klatką kluczową co 10 s, 70 ujęć po ok. 0,6 s, kopie podglądu gotowe). Przyczyna: film z rzadkimi klatkami kluczowymi zaczyna każdy klip
+    z kopii, ale z wyprzedzeniem dekodowany był tylko oryginał – kopia ruszała dopiero na cięciu, a półsekundowe ujęcie kończyło się, zanim przyszedł
+    jej pierwszy obraz. Przy cięciu na inny film ekran był wtedy czarny. Pomiar na komputerze testowym (bez karty graficznej), 14 s odtwarzania:
+    przed poprawką 91 z 578 klatek ekranu czarnych, 11 z 27 ujęć nie pokazało ani jednej własnej klatki, 50,5% klatek ekranu z właściwym obrazem;
+    po poprawce 0 czarnych, 0 z 21 ujęć bez obrazu, 100%. W dłuższej próbie z trzema filmami (w tym MKV) zostało 2 na ok. 100 ujęć bez własnego obrazu.
+  - **Oglądanie momentów przed ułożeniem** szło wszystkimi połączeniami okna naraz (40 momentów = 40 zapytań): inne zapytania okna do programu
+    czekały w próbie do 9,7 s, a program otwarty w przeglądarce (bez WebView2) uznawał po 20 s, że okno zamknięto, i kończył pracę. Teraz najwyżej dwa naraz.
+  - Test: `t_930.py`, Go `TestFlipGeo`. Niesprawdzone na Windows i na karcie graficznej; nie było próby na prawdziwych długich filmach.
 
 Clip Snapper 0.3.4-beta (26.12) – montaż momentów pod muzykę:
 - **Budowa utworu**: program znajduje części spokojne, narastające i mocne; można je zmienić, podzielić, przesunąć albo pominąć.
@@ -1304,7 +1384,7 @@ Clip Snapper 6.4.0 (uwagi z 07.12 03:25 i 14 funkcji ułatwiających pracę, w j
   `Ctrl`+`C`, `Spacja`, strzałki, `Delete`…) są stałe. Podpowiedzi i „Pomoc” pokazują nadal skróty domyślne.
 - **„Opcje” → „Wygląd” → „Pasek narzędzi osi czasu”:** lista w ramce z nazwami kolumn, wiersze przeciąga się za
   uchwyt (strzałki zostały dla klawiatury).
-- **Ostatnie projekty** są też na pustej stronie startowej, pod „Dodaj pliki” (lista w menu „Plik” była od 2.0).
+- **Ostatnie projekty** są też na pustej stronie startowej, pod „Dodaj pliki” (lista w menu „Plik” była od 2.0; ze strony startowej usunięta w 0.3.5-beta).
 - Ikona narzędzia „Tnij”: żyletka ze ściętymi rogami. Klip przesuwany w lewo na początku sekwencji nie zapisuje już
   kroków „o 0 klatek”.
 - Ograniczenia: przeciąganie obrazu w podglądzie zmienia nadal położenie całego klipu (wszystkie klatki razem), nie
@@ -1638,7 +1718,7 @@ Clip Snapper 4.1.0 (poprawka w ramach v7):
 Clip Snapper 4.0.0 (folder `mimban_process_v7`; Audio i Video Batch Processor bez zmian względem v6).
 
 **Interfejs**
-- Górny pasek: menu **Plik** (projekt, „Dodaj pliki…”, przejście do eksportu, ostatnie projekty), **Edycja** („Cofnij”,
+- Górny pasek: menu **Plik** (projekt, „Dodaj pliki…”, przejście do eksportu, ostatnio otwierane), **Edycja** („Cofnij”,
   „Ponów”, historia zmian) i **Widok** (układ paneli) przy logo; po prawej głośność, okrągłe przyciski pomocy i opcji.
   Nazwa projektu jest na środku paska. Przełącznik **Montaż / Eksport** stoi nad lewym panelem (w układach, w których
   lewy panel nie jest u góry – w górnym pasku).
